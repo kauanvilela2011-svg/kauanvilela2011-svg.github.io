@@ -1333,7 +1333,7 @@ ol {
   box-shadow: 0 34px 90px rgba(0, 0, 0, 0.32);
   will-change: transform;
 }
-.mapcard svg {
+.mapcard > svg {
   width: 100%;
   height: auto;
 }
@@ -1355,6 +1355,8 @@ ol {
   box-shadow: 0 10px 24px rgba(28, 43, 37, 0.2);
 }
 .mapcard__label .ico {
+  width: 0.9rem;
+  height: 0.9rem;
   color: var(--peach);
 }
 
