@@ -1,0 +1,13 @@
+frame 1/288
+frame 25/288
+frame 49/288
+frame 73/288
+frame 97/288
+frame 121/288
+frame 145/288
+frame 169/288
+frame 193/288
+frame 217/288
+frame 241/288
+frame 265/288
+wrote /home/runner/work/loras-mobile-dog-grooming/loras-mobile-dog-grooming/assets/media/hero.mp4 (11321 KB), /home/runner/work/loras-mobile-dog-grooming/loras-mobile-dog-grooming/assets/media/hero-720.mp4 (776 KB), /home/runner/work/loras-mobile-dog-grooming/loras-mobile-dog-grooming/assets/media/hero-poster.jpg
