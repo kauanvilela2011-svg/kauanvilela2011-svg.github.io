@@ -6,8 +6,24 @@
   const video = document.getElementById("heroVideo");
 
   /* ---------- Hero film ---------- */
+  const filmSource = () => {
+    if (!video) return "";
+    const useMobile = window.matchMedia("(max-width: 720px)").matches;
+    return (useMobile ? video.dataset.srcMobile : video.dataset.srcDesktop) || "";
+  };
+
+  const loadFilm = () => {
+    if (!video || reduceMotion.matches) return;
+    const src = filmSource();
+    if (src && video.getAttribute("src") !== src) {
+      video.setAttribute("src", src);
+      video.load();
+    }
+  };
+
   const playFilm = () => {
     if (!video || reduceMotion.matches) return;
+    loadFilm();
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
@@ -19,6 +35,7 @@
     video.addEventListener("playing", () => video.classList.add("is-ready"), { once: true });
     video.addEventListener("canplay", playFilm, { once: true });
     window.addEventListener("load", playFilm, { once: true });
+    loadFilm();
 
     if ("IntersectionObserver" in window) {
       const filmObserver = new IntersectionObserver(

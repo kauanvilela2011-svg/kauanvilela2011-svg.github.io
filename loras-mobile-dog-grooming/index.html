@@ -186,10 +186,7 @@
   <section class="hero" id="top">
     <div class="hero__media" data-parallax="0.12">
       <img class="hero__poster" src="assets/media/hero-poster.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
-      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/media/hero-poster.jpg" aria-hidden="true" tabindex="-1">
-        <source src="assets/media/hero-720.mp4" type="video/mp4" media="(max-width: 720px)">
-        <source src="assets/media/hero.mp4" type="video/mp4">
-      </video>
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/media/hero-poster.jpg" data-src-mobile="assets/media/hero-720.mp4" data-src-desktop="assets/media/hero.mp4" aria-hidden="true" tabindex="-1"></video>
       <div class="hero__scrim"></div>
       <div class="hero__grain" aria-hidden="true"></div>
     </div>
