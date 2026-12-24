@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+window.setTimeout(function () {
+  if (window.__siteReady) return;
+  var items = document.querySelectorAll('[data-reveal]');
+  for (var i = 0; i < items.length; i++) items[i].classList.add('is-in');
+}, 2600);
+</script>
 <title>Lora's Mobile Dog Grooming — Mobile Groomer in Cape Coral, FL</title>
 <meta name="description" content="Mobile dog &amp; cat grooming that comes to you in Cape Coral, Fort Myers and Punta Gorda. Master groomer Lora Griffis, 18+ years, all breeds and sizes. Call or text (801) 842-1965.">
 <link rel="canonical" href="https://kauanvilela2011-svg.github.io/loras-mobile-dog-grooming/">
@@ -591,6 +598,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=2" defer></script>
+<script src="assets/js/site.js?v=3" defer></script>
 </body>
 </html>

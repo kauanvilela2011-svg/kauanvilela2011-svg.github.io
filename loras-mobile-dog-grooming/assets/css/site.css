@@ -316,7 +316,12 @@ ol {
   inset: 0 0 auto;
   z-index: 100;
   color: var(--nav-fg);
-  transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+  transition: transform 0.38s var(--ease), background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+  will-change: transform;
+}
+.nav.is-hidden {
+  transform: translate3d(0, -110%, 0);
+  pointer-events: none;
 }
 .nav.is-scrolled {
   --nav-fg: var(--ink);
@@ -1741,9 +1746,6 @@ ol {
 }
 
 @media (max-width: 460px) {
-  .brand__sub {
-    display: none;
-  }
   .nav .btn--call .btn__label {
     display: none;
   }
@@ -1766,6 +1768,12 @@ ol {
   }
   .foot__brand {
     grid-column: auto;
+  }
+}
+
+@media (max-width: 330px) {
+  .brand__sub {
+    display: none;
   }
 }
 

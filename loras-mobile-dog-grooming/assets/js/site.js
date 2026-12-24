@@ -1,15 +1,22 @@
 (() => {
   "use strict";
 
+  window.__siteReady = true;
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobileQuery = window.matchMedia("(max-width: 720px)");
   const nav = document.getElementById("nav");
   const video = document.getElementById("heroVideo");
+
+  const onMediaChange = (query, handler) => {
+    if (typeof query.addEventListener === "function") query.addEventListener("change", handler);
+    else if (typeof query.addListener === "function") query.addListener(handler);
+  };
 
   /* ---------- Hero film ---------- */
   const filmSource = () => {
     if (!video) return "";
-    const useMobile = window.matchMedia("(max-width: 720px)").matches;
-    return (useMobile ? video.dataset.srcMobile : video.dataset.srcDesktop) || "";
+    return (mobileQuery.matches ? video.dataset.srcMobile : video.dataset.srcDesktop) || "";
   };
 
   const loadFilm = () => {
@@ -55,9 +62,16 @@
       else playFilm();
     });
 
-    reduceMotion.addEventListener("change", () => {
+    onMediaChange(reduceMotion, () => {
       if (reduceMotion.matches) video.pause();
       else playFilm();
+    });
+
+    onMediaChange(mobileQuery, () => {
+      if (!reduceMotion.matches) {
+        loadFilm();
+        playFilm();
+      }
     });
   }
 
@@ -86,11 +100,23 @@
   }));
 
   let ticking = false;
+  let lastScrollY = window.scrollY;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
   const update = () => {
     ticking = false;
-    if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    const y = window.scrollY;
+    if (nav) {
+      nav.classList.toggle("is-scrolled", y > 24);
+      if (y < 200) {
+        nav.classList.remove("is-hidden");
+      } else if (y > lastScrollY + 2) {
+        nav.classList.add("is-hidden");
+      } else if (y < lastScrollY - 2) {
+        nav.classList.remove("is-hidden");
+      }
+    }
+    lastScrollY = y;
     if (reduceMotion.matches) return;
 
     const viewport = window.innerHeight;
@@ -102,6 +128,8 @@
     });
   };
 
+  if (nav) nav.addEventListener("focusin", () => nav.classList.remove("is-hidden"));
+
   const requestTick = () => {
     if (ticking) return;
     ticking = true;
@@ -111,7 +139,7 @@
   window.addEventListener("scroll", requestTick, { passive: true });
   window.addEventListener("resize", requestTick, { passive: true });
   window.addEventListener("orientationchange", requestTick, { passive: true });
-  reduceMotion.addEventListener("change", requestTick);
+  onMediaChange(reduceMotion, requestTick);
   update();
 
   /* ---------- Open / closed status, in Cape Coral time ---------- */
