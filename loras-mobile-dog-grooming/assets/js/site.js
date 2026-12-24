@@ -1,8 +1,6 @@
 (() => {
   "use strict";
 
-  window.__siteReady = true;
-
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobileQuery = window.matchMedia("(max-width: 720px)");
   const nav = document.getElementById("nav");
@@ -231,4 +229,6 @@
   document.querySelectorAll("[data-year]").forEach((node) => {
     node.textContent = String(new Date().getFullYear());
   });
+
+  window.__siteReady = true;
 })();
