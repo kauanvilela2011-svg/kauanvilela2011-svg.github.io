@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kauanvilela2011-svg.github.io/loras-mobile-dog-grooming/sitemap.xml

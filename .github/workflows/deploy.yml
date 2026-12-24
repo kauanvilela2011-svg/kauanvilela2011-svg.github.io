@@ -1,0 +1,98 @@
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "assets/media/hero.mp4"
+      - "assets/media/hero-720.mp4"
+      - "assets/media/hero-poster.jpg"
+      - "assets/media/about-dog.jpg"
+      - "assets/og-image.png"
+      - "assets/og-image.jpg"
+      - "assets/favicon.png"
+      - "assets/apple-touch-icon.png"
+      - "build-log.txt"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg librsvg2-bin python3-pip
+          python3 -m pip install --quiet --break-system-packages pillow numpy
+          ffmpeg -version | head -1
+
+      - name: Render hero film and poster
+        run: python3 build/make_film.py 2>&1 | tee build-log.txt
+
+      - name: Render icons
+        run: |
+          rsvg-convert -w 180 -h 180 -o assets/favicon.png assets/favicon.svg
+          cp assets/favicon.png assets/apple-touch-icon.png
+
+      - name: Render share card
+        run: |
+          chrome=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          "$chrome" --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+            --force-device-scale-factor=1 --window-size=1200,630 \
+            --virtual-time-budget=5000 \
+            --screenshot="$PWD/assets/og-image.png" "file://$PWD/og.html"
+          ffmpeg -y -loglevel error -i assets/og-image.png -q:v 4 assets/og-image.jpg
+          ls -lh assets/media assets/og-image.jpg assets/favicon.png
+
+      - name: Commit rendered media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/media assets/og-image.png assets/og-image.jpg assets/favicon.png assets/apple-touch-icon.png build-log.txt
+          if git diff --cached --quiet; then
+            echo "nothing new"
+          else
+            git commit -m "chore: render hero film and share card [skip ci]"
+            git pull --rebase --autostash origin main || true
+            git push origin HEAD:main
+          fi
+
+      - name: Ensure Pages uses GitHub Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages" -f build_type=workflow >/dev/null 2>&1 || true
+          gh api -X PUT "repos/${{ github.repository }}/pages" -f build_type=workflow >/dev/null 2>&1 || true
+          gh api "repos/${{ github.repository }}/pages" --jq '.html_url // .build_type' || true
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Assemble site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -R index.html robots.txt sitemap.xml site.webmanifest assets _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

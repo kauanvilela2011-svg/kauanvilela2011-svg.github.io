@@ -1,0 +1,18 @@
+{
+  "name": "Lora's Mobile Dog Grooming",
+  "short_name": "Lora's Grooming",
+  "description": "Mobile dog and cat grooming in Cape Coral, Fort Myers and Punta Gorda, Florida.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8F1E6",
+  "theme_color": "#1C2B25",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
