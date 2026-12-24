@@ -1580,6 +1580,14 @@ ol {
   .about__copy {
     max-width: 640px;
   }
+  .about__quote {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    max-width: none;
+    margin-top: 1rem;
+    transform: none;
+  }
   .hours__copy .headline {
     max-width: 14ch;
   }
@@ -1692,7 +1700,7 @@ ol {
   }
   .about__tag {
     left: 0.8rem;
-    bottom: 5.5rem;
+    bottom: 0.8rem;
   }
   .facts {
     gap: 1rem;
